@@ -33,7 +33,6 @@ const SKIN = "#ffd9b8";
 const SKIN_DARK = "#e8a87c";
 const INK = "#171019"; // thick ink outline, echoing the low-poly reference's inked edges
 const NAGAN_PURPLE = "#7c3aed";
-const NAGAN_PURPLE_DARK = "#5b21b6";
 const NAGAN_PINK = "#f472b6";
 
 /**
@@ -49,10 +48,12 @@ export const CharacterV3: React.FC<{
   expression: ExpressionV3;
   pose: PoseV3;
   scale?: number;
-}> = ({ who, active, expression, pose, scale = 1 }) => {
+  /** When set, overrides the v3 voice-window mouth animation (e.g. SalinTeksFoto). */
+  speakingOverride?: boolean;
+}> = ({ who, active, expression, pose, scale = 1, speakingOverride }) => {
   const frame = useCurrentFrame();
   const seed = who === "nagan" ? 31 : 0;
-  const speaking = isSpeakingV3(who, frame);
+  const speaking = speakingOverride ?? isSpeakingV3(who, frame);
 
   const bob = Math.sin((frame + seed) * 0.09) * 4;
   const blinkPhase = (frame + seed) % 110;
