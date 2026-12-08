@@ -1,24 +1,22 @@
 # Salin Teks dari Foto — Naskah 45 detik (Part 2)
 
 Serial tutorial Nagan & Budi. Part 1: WA Tanpa Simpan Nomor.
-Format: Remotion 2D kinetik, 1080x1920, 30fps, 1140 frame (38,0 dtk —
-dulu 1350 frame/45 dtk; dipendekkan 2026-12-09 karena voiceover ElevenLabs
-lebih cepat, lihat catatan suara di bawah).
-Voiceover: 2 suara ElevenLabs — Nagan `Jessica` (premade, cgSgspJ2msm6clMCkdW9),
-Budi `Liam` (premade, TX3LPaxmHKxFdv7VOQHJ), model `eleven_multilingual_v2`,
+Format: Remotion 2D kinetik, 1080x1920, 30fps, 1350 frame (45,0 dtk).
+Voiceover: 2 suara ElevenLabs dari website — Nagan `Bilqis - Soft Indonesian Teacher`,
+Budi `Ezan - Natural`, model `eleven_multilingual_v2`,
 stability 0.5, similarity_boost 0.75 (sama seperti v3).
-CATATAN 2026-12-09: suara yang direncanakan semula, Ezan - Natural
-(HMNyu7lRACFo8FL3ukjz) untuk Budi dan Bilqis - Soft Indonesian Teacher
-(2VE0JIz5RaSILHCaAfav) untuk Nagan, DITOLAK API ElevenLabs dengan
+CATATAN 2026-12-09: Ezan + Bilqis DITOLAK API ElevenLabs dengan
 `402 paid_plan_required` — akun Lady paket gratis tidak boleh memakai
-library/professional voices via API (hanya via website). Premade voices
-(Liam/Jessica) jalan via API. Bila Lady upgrade paket atau generate di
-website, VO bisa diganti Ezan + Bilqis dengan re-timing ulang.
-Suara Indonesia ElevenLabs terukur ~2,4 kata/detik (vs edge-tts ~1,4) —
-total voiceover 37,30 dtk + jeda antarbaris 1,002 dtk = 38,00 dtk.
-Voiceover edge-tts lama disimpan sebagai backup
+library/professional voices via API (hanya via website). Lady generate
+10 baris (1 file per baris) di website ElevenLabs dan mengirim MP3-nya;
+saya rakit + ukur word timing dengan faster-whisper tiny (±0,2 dtk).
+Versi sebelumnya (Liam + Jessica, 38,0 dtk) disimpan sebagai backup
+(`voiceover-45s-liam-jessica.mp3`, `final-mix-45s-liam-jessica.mp3`,
+`words-liam-jessica.json`); versi edge-tts juga tersimpan
 (`voiceover-45s-edge-tts.mp3`, `final-mix-45s-edge-tts.mp3`, `words-edge-tts.json`).
-Target durasi voiceover: 38,00 detik (termasuk jeda antarbaris).
+Suara Ezan + Bilqis terukur ~2,1 kata/detik — total ucapan 34,14 dtk
++ jeda antarbaris 1,129 dtk = 45,00 dtk.
+Target durasi voiceover: 45,00 detik (termasuk jeda antarbaris).
 
 ## Fakta yang diverifikasi (diakses 2026-12-08)
 - Android: buka foto di Google Foto → ketuk ikon Lens → pilih teks → Salin.
@@ -29,7 +27,7 @@ Target durasi voiceover: 38,00 detik (termasuk jeda antarbaris).
 - Samsung Galaxy: Gallery → ikon T kuning (Extract text).
 - Teknologi ini OCR; hasil tidak selalu sempurna — cek angka/nama sebelum dipakai.
 
-## Naskah (76 kata)
+## Naskah (73 kata)
 
 | # | Pembicara | Teks |
 |---|-----------|------|
@@ -49,4 +47,4 @@ Target durasi voiceover: 38,00 detik (termasuk jeda antarbaris).
 - Langkah yang didemokan di layar HP: 1) buka foto di Google Foto, 2) ketuk Lens, 3) blok teks → Salin → tempel.
 - Baris 7 menyebut iPhone/Live Text sebagai alternatif, tidak didemokan penuh di layar.
 - Baris 8 (cek angka) adalah peringatan jujur soal keterbatasan OCR.
-- Naskah v1 (147 kata) terukur 94,7 detik saat di-TTS — terlalu panjang; dipadatkan ke 76 kata (lihat riwayat di laporan).
+- Naskah v1 (147 kata) terukur 94,7 detik saat di-TTS — terlalu panjang; dipadatkan ke 73 kata (dihitung ulang 2026-12-09; dokumen lama menulis 76 — salah hitung).

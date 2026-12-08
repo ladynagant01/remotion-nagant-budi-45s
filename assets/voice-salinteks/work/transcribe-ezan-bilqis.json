@@ -1,0 +1,560 @@
+{
+ "Budi_Vo_1.mp3": {
+  "line": 1,
+  "who": "budi",
+  "expected": "Capek banget! Foto tulisan segini, mesti diketik ulang satu-satu!",
+  "transcribed": "Cepet banget, foto tulisan segini, mesti di ketik ulang satu satu.",
+  "words": [
+   {
+    "word": "Cepet",
+    "start": 0.0,
+    "end": 0.5,
+    "prob": 0.365
+   },
+   {
+    "word": "banget,",
+    "start": 0.5,
+    "end": 1.18,
+    "prob": 0.942
+   },
+   {
+    "word": "foto",
+    "start": 1.52,
+    "end": 1.68,
+    "prob": 0.764
+   },
+   {
+    "word": "tulisan",
+    "start": 1.68,
+    "end": 2.02,
+    "prob": 0.571
+   },
+   {
+    "word": "segini,",
+    "start": 2.02,
+    "end": 2.7,
+    "prob": 0.569
+   },
+   {
+    "word": "mesti",
+    "start": 2.84,
+    "end": 2.98,
+    "prob": 0.571
+   },
+   {
+    "word": "di",
+    "start": 2.98,
+    "end": 3.1,
+    "prob": 0.634
+   },
+   {
+    "word": "ketik",
+    "start": 3.1,
+    "end": 3.36,
+    "prob": 0.524
+   },
+   {
+    "word": "ulang",
+    "start": 3.36,
+    "end": 3.74,
+    "prob": 0.822
+   },
+   {
+    "word": "satu",
+    "start": 3.74,
+    "end": 3.9,
+    "prob": 0.893
+   },
+   {
+    "word": "satu.",
+    "start": 3.9,
+    "end": 4.16,
+    "prob": 0.588
+   }
+  ],
+  "overlap": "6/9"
+ },
+ "Budi_Vo_2.mp3": {
+  "line": 2,
+  "who": "budi",
+  "expected": "Setengah jam, baru separuh halaman!",
+  "transcribed": "Stengah jam baru separuh alaman",
+  "words": [
+   {
+    "word": "Stengah",
+    "start": 0.0,
+    "end": 0.68,
+    "prob": 0.506
+   },
+   {
+    "word": "jam",
+    "start": 0.68,
+    "end": 1.08,
+    "prob": 0.599
+   },
+   {
+    "word": "baru",
+    "start": 1.08,
+    "end": 1.64,
+    "prob": 0.714
+   },
+   {
+    "word": "separuh",
+    "start": 1.64,
+    "end": 2.18,
+    "prob": 0.869
+   },
+   {
+    "word": "alaman",
+    "start": 2.18,
+    "end": 2.78,
+    "prob": 0.55
+   }
+  ],
+  "overlap": "3/5"
+ },
+ "Nagant_Vo3.mp3": {
+  "line": 3,
+  "who": "nagan",
+  "expected": "Ngapain diketik manual? HP kamu bisa baca sendiri tulisannya.",
+  "transcribed": "Napa hain dikertik malu hal?  Hape, kamu bisa baca sendiri turisannya",
+  "words": [
+   {
+    "word": "Napa",
+    "start": 0.0,
+    "end": 0.46,
+    "prob": 0.254
+   },
+   {
+    "word": "hain",
+    "start": 0.46,
+    "end": 0.68,
+    "prob": 0.54
+   },
+   {
+    "word": "dikertik",
+    "start": 0.68,
+    "end": 1.08,
+    "prob": 0.484
+   },
+   {
+    "word": "malu",
+    "start": 1.08,
+    "end": 1.38,
+    "prob": 0.523
+   },
+   {
+    "word": "hal?",
+    "start": 1.38,
+    "end": 1.76,
+    "prob": 0.13
+   },
+   {
+    "word": "Hape,",
+    "start": 2.1,
+    "end": 2.62,
+    "prob": 0.488
+   },
+   {
+    "word": "kamu",
+    "start": 2.76,
+    "end": 2.9,
+    "prob": 0.964
+   },
+   {
+    "word": "bisa",
+    "start": 2.9,
+    "end": 3.12,
+    "prob": 0.995
+   },
+   {
+    "word": "baca",
+    "start": 3.12,
+    "end": 3.4,
+    "prob": 0.376
+   },
+   {
+    "word": "sendiri",
+    "start": 3.4,
+    "end": 3.76,
+    "prob": 0.881
+   },
+   {
+    "word": "turisannya",
+    "start": 3.76,
+    "end": 4.62,
+    "prob": 0.534
+   }
+  ],
+  "overlap": "4/9"
+ },
+ "Nagant_Vo4.mp3": {
+  "line": 4,
+  "who": "nagan",
+  "expected": "Satu, buka fotonya di Google Foto. Dua, ketuk ikon Lens.",
+  "transcribed": "Satu, buka foto-nya di Google Photo.  Dua, ketuk icon lens.",
+  "words": [
+   {
+    "word": "Satu,",
+    "start": 0.0,
+    "end": 0.78,
+    "prob": 0.608
+   },
+   {
+    "word": "buka",
+    "start": 1.0,
+    "end": 1.2,
+    "prob": 0.799
+   },
+   {
+    "word": "foto",
+    "start": 1.2,
+    "end": 1.44,
+    "prob": 0.744
+   },
+   {
+    "word": "-nya",
+    "start": 1.44,
+    "end": 1.6,
+    "prob": 0.634
+   },
+   {
+    "word": "di",
+    "start": 1.6,
+    "end": 1.78,
+    "prob": 0.606
+   },
+   {
+    "word": "Google",
+    "start": 1.78,
+    "end": 2.04,
+    "prob": 0.898
+   },
+   {
+    "word": "Photo.",
+    "start": 2.04,
+    "end": 2.62,
+    "prob": 0.463
+   },
+   {
+    "word": "Dua,",
+    "start": 3.24,
+    "end": 3.64,
+    "prob": 0.688
+   },
+   {
+    "word": "ketuk",
+    "start": 3.96,
+    "end": 4.16,
+    "prob": 0.742
+   },
+   {
+    "word": "icon",
+    "start": 4.16,
+    "end": 4.48,
+    "prob": 0.342
+   },
+   {
+    "word": "lens.",
+    "start": 4.48,
+    "end": 5.04,
+    "prob": 0.91
+   }
+  ],
+  "overlap": "8/10"
+ },
+ "Nagant_Vo5.mp3": {
+  "line": 5,
+  "who": "nagan",
+  "expected": "Tiga, blok teksnya, ketuk Salin, terus tempel. Beres!",
+  "transcribed": "Tiga blog-texnya, ketuk salin terstempel.  Veres!",
+  "words": [
+   {
+    "word": "Tiga",
+    "start": 0.0,
+    "end": 0.68,
+    "prob": 0.805
+   },
+   {
+    "word": "blog",
+    "start": 0.68,
+    "end": 0.98,
+    "prob": 0.218
+   },
+   {
+    "word": "-texnya,",
+    "start": 0.98,
+    "end": 1.66,
+    "prob": 0.465
+   },
+   {
+    "word": "ketuk",
+    "start": 1.88,
+    "end": 2.14,
+    "prob": 0.404
+   },
+   {
+    "word": "salin",
+    "start": 2.14,
+    "end": 2.72,
+    "prob": 0.56
+   },
+   {
+    "word": "terstempel.",
+    "start": 2.72,
+    "end": 3.58,
+    "prob": 0.798
+   },
+   {
+    "word": "Veres!",
+    "start": 3.78,
+    "end": 4.26,
+    "prob": 0.453
+   }
+  ],
+  "overlap": "3/8"
+ },
+ "Budi_Vo_3.mp3": {
+  "line": 6,
+  "who": "budi",
+  "expected": "Lah, segampang itu?!",
+  "transcribed": "Nah, segampang itu.",
+  "words": [
+   {
+    "word": "Nah,",
+    "start": 0.0,
+    "end": 0.5,
+    "prob": 0.145
+   },
+   {
+    "word": "segampang",
+    "start": 0.6,
+    "end": 1.06,
+    "prob": 0.412
+   },
+   {
+    "word": "itu.",
+    "start": 1.06,
+    "end": 1.42,
+    "prob": 0.586
+   }
+  ],
+  "overlap": "2/3"
+ },
+ "Nagant_Vo7.mp3": {
+  "line": 7,
+  "who": "nagan",
+  "expected": "iPhone beda dikit: tekan tulisannya, itu Live Text.",
+  "transcribed": "iPhone berada dikit, tetan tulisannya, itu LiveTex.",
+  "words": [
+   {
+    "word": "iPhone",
+    "start": 0.0,
+    "end": 0.44,
+    "prob": 0.846
+   },
+   {
+    "word": "berada",
+    "start": 0.44,
+    "end": 0.78,
+    "prob": 0.382
+   },
+   {
+    "word": "dikit,",
+    "start": 0.78,
+    "end": 1.3,
+    "prob": 0.859
+   },
+   {
+    "word": "tetan",
+    "start": 1.52,
+    "end": 1.74,
+    "prob": 0.268
+   },
+   {
+    "word": "tulisannya,",
+    "start": 1.74,
+    "end": 2.5,
+    "prob": 0.837
+   },
+   {
+    "word": "itu",
+    "start": 2.66,
+    "end": 2.82,
+    "prob": 0.593
+   },
+   {
+    "word": "LiveTex.",
+    "start": 2.82,
+    "end": 3.42,
+    "prob": 0.347
+   }
+  ],
+  "overlap": "4/8"
+ },
+ "Nagant_Vo8.mp3": {
+  "line": 8,
+  "who": "nagan",
+  "expected": "Cek dulu angkanya, kadang salah baca.",
+  "transcribed": "Cek dulu angkaannya, kadang-kadang selamat carah.",
+  "words": [
+   {
+    "word": "Cek",
+    "start": 0.0,
+    "end": 0.34,
+    "prob": 0.537
+   },
+   {
+    "word": "dulu",
+    "start": 0.34,
+    "end": 0.58,
+    "prob": 0.849
+   },
+   {
+    "word": "angkaannya,",
+    "start": 0.58,
+    "end": 1.44,
+    "prob": 0.551
+   },
+   {
+    "word": "kadang",
+    "start": 1.66,
+    "end": 2.04,
+    "prob": 0.686
+   },
+   {
+    "word": "-kadang",
+    "start": 2.04,
+    "end": 2.12,
+    "prob": 0.576
+   },
+   {
+    "word": "selamat",
+    "start": 2.12,
+    "end": 2.36,
+    "prob": 0.455
+   },
+   {
+    "word": "carah.",
+    "start": 2.36,
+    "end": 3.06,
+    "prob": 0.185
+   }
+  ],
+  "overlap": "2/6"
+ },
+ "Budi_Vo_4.mp3": {
+  "line": 9,
+  "who": "budi",
+  "expected": "Gue coba sekarang. Wah, langsung kesalin semua!",
+  "transcribed": "What's your best karang?  Wah langsung ke salin semua!",
+  "words": [
+   {
+    "word": "What's",
+    "start": 0.0,
+    "end": 0.4,
+    "prob": 0.181
+   },
+   {
+    "word": "your",
+    "start": 0.4,
+    "end": 0.42,
+    "prob": 0.882
+   },
+   {
+    "word": "best",
+    "start": 0.42,
+    "end": 0.6,
+    "prob": 0.259
+   },
+   {
+    "word": "karang?",
+    "start": 0.6,
+    "end": 1.06,
+    "prob": 0.513
+   },
+   {
+    "word": "Wah",
+    "start": 1.38,
+    "end": 1.62,
+    "prob": 0.445
+   },
+   {
+    "word": "langsung",
+    "start": 1.62,
+    "end": 2.04,
+    "prob": 0.875
+   },
+   {
+    "word": "ke",
+    "start": 2.04,
+    "end": 2.18,
+    "prob": 0.32
+   },
+   {
+    "word": "salin",
+    "start": 2.18,
+    "end": 2.44,
+    "prob": 0.42
+   },
+   {
+    "word": "semua!",
+    "start": 2.44,
+    "end": 2.7,
+    "prob": 0.888
+   }
+  ],
+  "overlap": "3/7"
+ },
+ "Nagant_Vo10.mp3": {
+  "line": 10,
+  "who": "nagan",
+  "expected": "Coba sekarang, tag teman yang masih ngetik manual!",
+  "transcribed": "Coba sekarang, tak teman-temanya masingatik manual.",
+  "words": [
+   {
+    "word": "Coba",
+    "start": 0.0,
+    "end": 0.4,
+    "prob": 0.535
+   },
+   {
+    "word": "sekarang,",
+    "start": 0.4,
+    "end": 0.82,
+    "prob": 0.976
+   },
+   {
+    "word": "tak",
+    "start": 1.24,
+    "end": 1.34,
+    "prob": 0.471
+   },
+   {
+    "word": "teman",
+    "start": 1.34,
+    "end": 1.7,
+    "prob": 0.741
+   },
+   {
+    "word": "-temanya",
+    "start": 1.7,
+    "end": 1.84,
+    "prob": 0.422
+   },
+   {
+    "word": "masingatik",
+    "start": 1.84,
+    "end": 2.36,
+    "prob": 0.533
+   },
+   {
+    "word": "manual.",
+    "start": 2.36,
+    "end": 2.62,
+    "prob": 0.858
+   }
+  ],
+  "overlap": "3/8"
+ }
+}

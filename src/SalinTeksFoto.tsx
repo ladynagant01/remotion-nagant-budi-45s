@@ -36,47 +36,47 @@ type Segment = {
   focus?: "budi" | "nagan";
 };
 
-// Segments cover 0-1140 contiguously (38.0s — ElevenLabs VO, re-timed
+// Segments cover 0-1350 contiguously (45.0s — Ezan + Bilqis VO, re-timed
 // 2026-12-09); each segment's spoken line comes from SALIN_LINES
-// (voiceover-45s.mp3, 38.00s). Frame numbers = seconds * 30.
+// (voiceover-45s.mp3, 45.00s). Frame numbers = seconds * 30.
 const SEGMENTS: Segment[] = [
-  { start: 0, end: 133, line: 1, kicker: "BUDI — SI RIBET", accent: YELLOW, speaker: "budi", focus: "budi",
+  { start: 0, end: 160, line: 1, kicker: "BUDI — SI RIBET", accent: YELLOW, speaker: "budi", focus: "budi",
     lines: [{ text: "FOTO TULISAN" }, { text: "DIKETIK ULANG?!", highlight: true }], phone: "photo",
     budiExpr: "panic", naganExpr: "calm", budiPose: "handface", naganPose: "idle" },
-  { start: 133, end: 228, line: 2, kicker: "BUDI — SI RIBET", accent: ORANGE, speaker: "budi", focus: "budi",
+  { start: 160, end: 278, line: 2, kicker: "BUDI — SI RIBET", accent: ORANGE, speaker: "budi", focus: "budi",
     lines: [{ text: "SETENGAH JAM" }, { text: "BARU SEPARUH!", highlight: true }], phone: "photo",
     budiExpr: "panic", naganExpr: "calm", budiPose: "handface", naganPose: "idle" },
-  { start: 228, end: 352, line: 3, kicker: "NAGAN DATANG", accent: PURPLE, speaker: "nagan", focus: "nagan",
+  { start: 278, end: 449, line: 3, kicker: "NAGAN DATANG", accent: PURPLE, speaker: "nagan", focus: "nagan",
     lines: [{ text: "NGAPAIN" }, { text: "DIKETIK MANUAL?", highlight: true }], phone: "none",
     budiExpr: "panic", naganExpr: "calm", budiPose: "handface", naganPose: "point" },
-  { start: 352, end: 507, line: 4, kicker: "TUTORIAL — LANGKAH 1 & 2", accent: GREEN, speaker: "nagan",
+  { start: 449, end: 630, line: 4, kicker: "TUTORIAL — LANGKAH 1 & 2", accent: GREEN, speaker: "nagan",
     lines: [{ text: "1. BUKA FOTO" }, { text: "2. KETUK LENS", highlight: true }], phone: "lens",
     budiExpr: "panic", naganExpr: "calm", budiPose: "idle", naganPose: "point" },
-  { start: 507, end: 647, line: 5, kicker: "TUTORIAL — LANGKAH 3", accent: GREEN, speaker: "nagan",
+  { start: 630, end: 790, line: 5, kicker: "TUTORIAL — LANGKAH 3", accent: GREEN, speaker: "nagan",
     lines: [{ text: "3. BLOK, SALIN," }, { text: "TEMPEL. BERES!", highlight: true }], phone: "select",
     budiExpr: "panic", naganExpr: "happy", budiPose: "idle", naganPose: "point" },
-  { start: 647, end: 725, line: 6, kicker: "BUDI KAGET", accent: YELLOW, speaker: "budi", focus: "budi",
+  { start: 790, end: 867, line: 6, kicker: "BUDI KAGET", accent: YELLOW, speaker: "budi", focus: "budi",
     lines: [{ text: "LAH," }, { text: "SEGAMPANG ITU?!", highlight: true }], phone: "none",
     budiExpr: "surprised", naganExpr: "happy", budiPose: "handface", naganPose: "thumb" },
-  { start: 725, end: 848, line: 7, kicker: "BONUS — IPHONE", accent: PURPLE, speaker: "nagan",
+  { start: 867, end: 1005, line: 7, kicker: "BONUS — IPHONE", accent: PURPLE, speaker: "nagan",
     lines: [{ text: "IPHONE?" }, { text: "LIVE TEXT!", highlight: true }], phone: "livetext",
     budiExpr: "surprised", naganExpr: "calm", budiPose: "idle", naganPose: "point" },
-  { start: 848, end: 932, line: 8, kicker: "TIPS — CEK ANGKA", accent: YELLOW, speaker: "nagan",
+  { start: 1005, end: 1125, line: 8, kicker: "TIPS — CEK ANGKA", accent: YELLOW, speaker: "nagan",
     lines: [{ text: "CEK DULU" }, { text: "ANGKANYA!", highlight: true }], phone: "check",
     budiExpr: "surprised", naganExpr: "calm", budiPose: "idle", naganPose: "point" },
-  { start: 932, end: 1044, line: 9, kicker: "BUDI COBA SENDIRI", accent: GREEN, speaker: "budi", focus: "budi",
+  { start: 1125, end: 1247, line: 9, kicker: "BUDI COBA SENDIRI", accent: GREEN, speaker: "budi", focus: "budi",
     lines: [{ text: "LANGSUNG" }, { text: "KESALIN SEMUA!", highlight: true }], phone: "paste",
     budiExpr: "happy", naganExpr: "happy", budiPose: "thumb", naganPose: "thumb" },
-  { start: 1044, end: 1140, line: 10, kicker: "COBA SEKARANG!", accent: GREEN, speaker: "both",
+  { start: 1247, end: 1350, line: 10, kicker: "COBA SEKARANG!", accent: GREEN, speaker: "both",
     lines: [{ text: "TAG TEMANMU" }, { text: "YANG MASIH NGETIK!", highlight: true }], phone: "none",
     budiExpr: "happy", naganExpr: "happy", budiPose: "thumb", naganPose: "thumb" },
 ];
 
 // Word timings (frames) driving the phone animation in segment 5:
-// "blok" 17.55s -> f527, "Salin" 18.56s -> f557, "tempel" 19.23s -> f577.
-const SEL_FRAME = 527;
-const SALIN_FRAME = 557;
-const PASTE_FRAME = 577;
+// "blok" 21.59s -> f648, "Salin" 23.05s -> f692, "tempel" 23.99s -> f720.
+const SEL_FRAME = 648;
+const SALIN_FRAME = 692;
+const PASTE_FRAME = 720;
 
 const NOTE_LINES = ["Beras 5 kg", "Gula 2 kg", "Kopi 1 bungkus"];
 
@@ -326,7 +326,7 @@ export const SalinTeksFotoComposition = () => {
     <Composition
       id="SalinTeksFoto"
       component={SalinTeksFoto}
-      durationInFrames={1140}
+      durationInFrames={1350}
       fps={30}
       width={1080}
       height={1920}

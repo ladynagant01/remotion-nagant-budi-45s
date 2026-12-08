@@ -1,616 +1,616 @@
 {
-  "duration": 38.0,
+  "duration": 45.0,
   "fps": 30,
-  "gap": 1.002,
+  "gap": 1.129,
   "atempo": 1.0,
   "lines": [
     {
       "line": 1,
       "who": "budi",
       "start": 0.0,
-      "end": 3.417,
+      "end": 4.211,
       "start_frame": 0,
-      "end_frame": 103,
+      "end_frame": 126,
       "text": "Capek banget! Foto tulisan segini, mesti diketik ulang satu-satu!"
     },
     {
       "line": 2,
       "who": "budi",
-      "start": 4.419,
-      "end": 6.587,
-      "start_frame": 133,
-      "end_frame": 198,
+      "start": 5.34,
+      "end": 8.144,
+      "start_frame": 160,
+      "end_frame": 244,
       "text": "Setengah jam, baru separuh halaman!"
     },
     {
       "line": 3,
       "who": "nagan",
-      "start": 7.589,
-      "end": 10.719,
-      "start_frame": 228,
-      "end_frame": 322,
+      "start": 9.273,
+      "end": 13.837,
+      "start_frame": 278,
+      "end_frame": 415,
       "text": "Ngapain diketik manual? HP kamu bisa baca sendiri tulisannya."
     },
     {
       "line": 4,
       "who": "nagan",
-      "start": 11.721,
-      "end": 15.91,
-      "start_frame": 352,
-      "end_frame": 477,
+      "start": 14.966,
+      "end": 19.879,
+      "start_frame": 449,
+      "end_frame": 596,
       "text": "Satu, buka fotonya di Google Foto. Dua, ketuk ikon Lens."
     },
     {
       "line": 5,
       "who": "nagan",
-      "start": 16.912,
-      "end": 20.551,
-      "start_frame": 507,
-      "end_frame": 617,
+      "start": 21.008,
+      "end": 25.2,
+      "start_frame": 630,
+      "end_frame": 756,
       "text": "Tiga, blok teksnya, ketuk Salin, terus tempel. Beres!"
     },
     {
       "line": 6,
       "who": "budi",
-      "start": 21.553,
-      "end": 23.167,
-      "start_frame": 647,
-      "end_frame": 695,
+      "start": 26.328,
+      "end": 27.784,
+      "start_frame": 790,
+      "end_frame": 834,
       "text": "Lah, segampang itu?!"
     },
     {
       "line": 7,
       "who": "nagan",
-      "start": 24.169,
-      "end": 27.275,
-      "start_frame": 725,
-      "end_frame": 818,
+      "start": 28.913,
+      "end": 32.37,
+      "start_frame": 867,
+      "end_frame": 971,
       "text": "iPhone beda dikit: tekan tulisannya, itu Live Text."
     },
     {
       "line": 8,
       "who": "nagan",
-      "start": 28.277,
-      "end": 30.061,
-      "start_frame": 848,
-      "end_frame": 902,
+      "start": 33.499,
+      "end": 36.357,
+      "start_frame": 1005,
+      "end_frame": 1091,
       "text": "Cek dulu angkanya, kadang salah baca."
     },
     {
       "line": 9,
       "who": "budi",
-      "start": 31.063,
-      "end": 33.787,
-      "start_frame": 932,
-      "end_frame": 1014,
+      "start": 37.486,
+      "end": 40.442,
+      "start_frame": 1125,
+      "end_frame": 1213,
       "text": "Gue coba sekarang. Wah, langsung kesalin semua!"
     },
     {
       "line": 10,
       "who": "nagan",
-      "start": 34.789,
-      "end": 37.3,
-      "start_frame": 1044,
-      "end_frame": 1119,
+      "start": 41.571,
+      "end": 44.3,
+      "start_frame": 1247,
+      "end_frame": 1329,
       "text": "Coba sekarang, tag teman yang masih ngetik manual!"
     }
   ],
   "words": [
     {
       "start": 0.0,
-      "end": 0.346,
+      "end": 0.401,
       "text": "Capek",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 0.393,
-      "end": 0.729,
+      "start": 0.401,
+      "end": 1.081,
       "text": "banget!",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 0.88,
-      "end": 1.136,
+      "start": 1.421,
+      "end": 1.581,
       "text": "Foto",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 1.182,
-      "end": 1.519,
+      "start": 1.581,
+      "end": 1.921,
       "text": "tulisan",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 1.577,
-      "end": 1.949,
+      "start": 1.921,
+      "end": 2.601,
       "text": "segini,",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 1.995,
-      "end": 2.216,
+      "start": 2.741,
+      "end": 2.881,
       "text": "mesti",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 2.262,
-      "end": 2.587,
+      "start": 2.881,
+      "end": 3.261,
       "text": "diketik",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 2.645,
-      "end": 2.854,
+      "start": 3.261,
+      "end": 3.641,
       "text": "ulang",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 2.901,
-      "end": 3.702,
+      "start": 3.641,
+      "end": 4.061,
       "text": "satu-satu!",
       "who": "budi",
       "line": 1
     },
     {
-      "start": 4.346,
-      "end": 4.776,
+      "start": 5.283,
+      "end": 5.963,
       "text": "Setengah",
       "who": "budi",
       "line": 2
     },
     {
-      "start": 4.845,
-      "end": 5.217,
+      "start": 5.963,
+      "end": 6.363,
       "text": "jam,",
       "who": "budi",
       "line": 2
     },
     {
-      "start": 5.461,
-      "end": 5.716,
+      "start": 6.363,
+      "end": 6.923,
       "text": "baru",
       "who": "budi",
       "line": 2
     },
     {
-      "start": 5.762,
-      "end": 6.122,
+      "start": 6.923,
+      "end": 7.463,
       "text": "separuh",
       "who": "budi",
       "line": 2
     },
     {
-      "start": 6.146,
-      "end": 6.854,
+      "start": 7.463,
+      "end": 8.063,
       "text": "halaman!",
       "who": "budi",
       "line": 2
     },
     {
-      "start": 7.506,
-      "end": 7.854,
+      "start": 9.207,
+      "end": 9.887,
       "text": "Ngapain",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 7.889,
-      "end": 8.168,
+      "start": 9.887,
+      "end": 10.287,
       "text": "diketik",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 8.214,
-      "end": 8.725,
+      "start": 10.287,
+      "end": 10.967,
       "text": "manual?",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 9.004,
-      "end": 9.178,
+      "start": 11.307,
+      "end": 11.827,
       "text": "HP",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 9.247,
-      "end": 9.445,
+      "start": 11.967,
+      "end": 12.107,
       "text": "kamu",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 9.48,
-      "end": 9.631,
+      "start": 12.107,
+      "end": 12.327,
       "text": "bisa",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 9.665,
-      "end": 9.84,
+      "start": 12.327,
+      "end": 12.607,
       "text": "baca",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 9.874,
-      "end": 10.153,
+      "start": 12.607,
+      "end": 12.967,
       "text": "sendiri",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 10.188,
-      "end": 10.943,
+      "start": 12.967,
+      "end": 13.827,
       "text": "tulisannya.",
       "who": "nagan",
       "line": 3
     },
     {
-      "start": 11.721,
-      "end": 12.313,
+      "start": 14.912,
+      "end": 15.692,
       "text": "Satu,",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 12.429,
-      "end": 12.65,
+      "start": 15.912,
+      "end": 16.112,
       "text": "buka",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 12.696,
-      "end": 13.021,
+      "start": 16.112,
+      "end": 16.512,
       "text": "fotonya",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 13.056,
-      "end": 13.114,
+      "start": 16.512,
+      "end": 16.692,
       "text": "di",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 13.149,
-      "end": 13.404,
+      "start": 16.692,
+      "end": 16.952,
       "text": "Google",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 13.439,
-      "end": 13.95,
+      "start": 16.952,
+      "end": 17.532,
       "text": "Foto.",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 14.275,
-      "end": 14.728,
+      "start": 18.152,
+      "end": 18.552,
       "text": "Dua,",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 14.763,
-      "end": 15.065,
+      "start": 18.872,
+      "end": 19.072,
       "text": "ketuk",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 15.134,
-      "end": 15.343,
+      "start": 19.072,
+      "end": 19.392,
       "text": "ikon",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 15.425,
-      "end": 16.179,
+      "start": 19.392,
+      "end": 19.952,
       "text": "Lens.",
       "who": "nagan",
       "line": 4
     },
     {
-      "start": 16.82,
-      "end": 17.377,
+      "start": 20.914,
+      "end": 21.594,
       "text": "Tiga,",
       "who": "nagan",
       "line": 5
     },
     {
-      "start": 17.551,
-      "end": 17.76,
+      "start": 21.594,
+      "end": 21.894,
       "text": "blok",
       "who": "nagan",
       "line": 5
     },
     {
-      "start": 17.818,
-      "end": 18.248,
+      "start": 21.894,
+      "end": 22.574,
       "text": "teksnya,",
       "who": "nagan",
       "line": 5
     },
     {
-      "start": 18.283,
-      "end": 18.515,
+      "start": 22.794,
+      "end": 23.054,
       "text": "ketuk",
       "who": "nagan",
       "line": 5
     },
     {
-      "start": 18.561,
-      "end": 18.979,
+      "start": 23.054,
+      "end": 23.634,
       "text": "Salin,",
       "who": "nagan",
       "line": 5
     },
     {
-      "start": 19.003,
-      "end": 19.177,
+      "start": 23.634,
+      "end": 23.992,
       "text": "terus",
       "who": "nagan",
       "line": 5
     },
     {
-      "start": 19.235,
-      "end": 19.757,
+      "start": 23.992,
+      "end": 24.494,
       "text": "tempel.",
       "who": "nagan",
       "line": 5
     },
     {
-      "start": 19.966,
-      "end": 20.814,
+      "start": 24.694,
+      "end": 25.174,
       "text": "Beres!",
       "who": "nagan",
       "line": 5
     },
     {
-      "start": 21.553,
-      "end": 21.994,
+      "start": 26.269,
+      "end": 26.769,
       "text": "Lah,",
       "who": "budi",
       "line": 6
     },
     {
-      "start": 22.319,
-      "end": 22.842,
+      "start": 26.869,
+      "end": 27.329,
       "text": "segampang",
       "who": "budi",
       "line": 6
     },
     {
-      "start": 22.9,
-      "end": 23.411,
+      "start": 27.329,
+      "end": 27.689,
       "text": "itu?!",
       "who": "budi",
       "line": 6
     },
     {
-      "start": 24.169,
-      "end": 24.436,
+      "start": 28.853,
+      "end": 29.293,
       "text": "iPhone",
       "who": "nagan",
       "line": 7
     },
     {
-      "start": 24.459,
-      "end": 24.633,
+      "start": 29.293,
+      "end": 29.633,
       "text": "beda",
       "who": "nagan",
       "line": 7
     },
     {
-      "start": 24.68,
-      "end": 25.121,
+      "start": 29.633,
+      "end": 30.153,
       "text": "dikit:",
       "who": "nagan",
       "line": 7
     },
     {
-      "start": 25.295,
-      "end": 25.539,
+      "start": 30.373,
+      "end": 30.593,
       "text": "tekan",
       "who": "nagan",
       "line": 7
     },
     {
-      "start": 25.585,
-      "end": 26.259,
+      "start": 30.593,
+      "end": 31.353,
       "text": "tulisannya,",
       "who": "nagan",
       "line": 7
     },
     {
-      "start": 26.375,
-      "end": 26.584,
+      "start": 31.513,
+      "end": 31.673,
       "text": "itu",
       "who": "nagan",
       "line": 7
     },
     {
-      "start": 26.654,
-      "end": 26.863,
+      "start": 31.673,
+      "end": 31.939,
       "text": "Live",
       "who": "nagan",
       "line": 7
     },
     {
-      "start": 26.897,
-      "end": 27.513,
+      "start": 31.939,
+      "end": 32.273,
       "text": "Text.",
       "who": "nagan",
       "line": 7
     },
     {
-      "start": 28.206,
-      "end": 28.415,
+      "start": 33.441,
+      "end": 33.781,
       "text": "Cek",
       "who": "nagan",
       "line": 8
     },
     {
-      "start": 28.45,
-      "end": 28.612,
+      "start": 33.781,
+      "end": 34.021,
       "text": "dulu",
       "who": "nagan",
       "line": 8
     },
     {
-      "start": 28.682,
-      "end": 29.158,
+      "start": 34.021,
+      "end": 34.881,
       "text": "angkanya,",
       "who": "nagan",
       "line": 8
     },
     {
-      "start": 29.193,
-      "end": 29.425,
+      "start": 35.101,
+      "end": 35.561,
       "text": "kadang",
       "who": "nagan",
       "line": 8
     },
     {
-      "start": 29.46,
-      "end": 29.669,
+      "start": 35.561,
+      "end": 35.801,
       "text": "salah",
       "who": "nagan",
       "line": 8
     },
     {
-      "start": 29.704,
-      "end": 30.296,
+      "start": 35.801,
+      "end": 36.501,
       "text": "baca.",
       "who": "nagan",
       "line": 8
     },
     {
-      "start": 31.013,
-      "end": 31.199,
+      "start": 37.417,
+      "end": 37.616,
       "text": "Gue",
       "who": "budi",
       "line": 9
     },
     {
-      "start": 31.245,
-      "end": 31.489,
+      "start": 37.616,
+      "end": 37.881,
       "text": "coba",
       "who": "budi",
       "line": 9
     },
     {
-      "start": 31.535,
-      "end": 32.058,
+      "start": 37.881,
+      "end": 38.477,
       "text": "sekarang.",
       "who": "budi",
       "line": 9
     },
     {
-      "start": 32.441,
-      "end": 32.696,
+      "start": 38.797,
+      "end": 39.037,
       "text": "Wah,",
       "who": "budi",
       "line": 9
     },
     {
-      "start": 32.743,
-      "end": 33.033,
+      "start": 39.037,
+      "end": 39.457,
       "text": "langsung",
       "who": "budi",
       "line": 9
     },
     {
-      "start": 33.056,
-      "end": 33.393,
+      "start": 39.457,
+      "end": 39.857,
       "text": "kesalin",
       "who": "budi",
       "line": 9
     },
     {
-      "start": 33.439,
-      "end": 34.032,
+      "start": 39.857,
+      "end": 40.117,
       "text": "semua!",
       "who": "budi",
       "line": 9
     },
     {
-      "start": 34.692,
-      "end": 35.017,
+      "start": 41.46,
+      "end": 41.86,
       "text": "Coba",
       "who": "nagan",
       "line": 10
     },
     {
-      "start": 35.064,
-      "end": 35.528,
+      "start": 41.86,
+      "end": 42.28,
       "text": "sekarang,",
       "who": "nagan",
       "line": 10
     },
     {
-      "start": 35.644,
-      "end": 35.795,
+      "start": 42.7,
+      "end": 42.8,
       "text": "tag",
       "who": "nagan",
       "line": 10
     },
     {
-      "start": 35.853,
-      "end": 36.062,
+      "start": 42.8,
+      "end": 43.16,
       "text": "teman",
       "who": "nagan",
       "line": 10
     },
     {
-      "start": 36.12,
-      "end": 36.225,
+      "start": 43.16,
+      "end": 43.3,
       "text": "yang",
       "who": "nagan",
       "line": 10
     },
     {
-      "start": 36.248,
-      "end": 36.468,
+      "start": 43.3,
+      "end": 43.537,
       "text": "masih",
       "who": "nagan",
       "line": 10
     },
     {
-      "start": 36.492,
-      "end": 36.747,
+      "start": 43.537,
+      "end": 43.82,
       "text": "ngetik",
       "who": "nagan",
       "line": 10
     },
     {
-      "start": 36.793,
-      "end": 37.525,
+      "start": 43.82,
+      "end": 44.08,
       "text": "manual!",
       "who": "nagan",
       "line": 10
     }
   ],
   "voices": {
-    "budi": "Liam (TX3LPaxmHKxFdv7VOQHJ, premade)",
-    "nagan": "Jessica (cgSgspJ2msm6clMCkdW9, premade)"
+    "budi": "Ezan - Natural (website ElevenLabs)",
+    "nagan": "Bilqis - Soft Indonesian Teacher (website ElevenLabs)"
   },
-  "note": "Ezan + Bilqis blocked via API (402 paid_plan_required, free plan cannot use library voices); premade fallback."
+  "note": "Word timing: faster-whisper tiny (id) word timestamps mapped to script words via explicit merge/split plan; accuracy +/-0.2s. Voiceover: 10 MP3 from Lady, generated on the ElevenLabs website (Ezan + Bilqis), assembled 2026-12-09."
 }
