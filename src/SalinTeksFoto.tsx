@@ -1,3 +1,4 @@
+import React from "react";
 import {
   AbsoluteFill,
   Composition,
@@ -168,7 +169,18 @@ const PhoneMockup: React.FC<{ mode: PhoneMode }> = ({ mode }) => {
   );
 };
 
-/** Kinetic subtitle: current line's words, active word highlighted yellow. */
+/** GSAP back.out(1.7) — overshoot then settle (gsap-skills).
+ * GSAP formula: c1 = 1.7, c3 = c1 + 1; f(t) = 1 + c3*(t-1)^3 + c1*(t-1)^2. */
+const backOut17 = (t: number) => {
+  const c1 = 1.7;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+
+/** Kinetic subtitle: current line's words, active word highlighted yellow.
+ * Word pop (gsap-skills recipe): starts 2 frames before the word is heard,
+ * scale 0.6 -> 1.0 with back.out(1.7) over 9 frames, opacity 0 -> 1 over 3 frames.
+ * Transform/opacity only — no layout animation, so stills stay deterministic. */
 const KineticSub: React.FC<{ line: SalinLine }> = ({ line }) => {
   const frame = useCurrentFrame();
   const t = frame / 30;
@@ -177,10 +189,25 @@ const KineticSub: React.FC<{ line: SalinLine }> = ({ line }) => {
     <div style={{ marginTop: 20, fontFamily: POPPINS, fontSize: 36, lineHeight: 1.45, textAlign: "center", color: "#e2e8f0", maxWidth: 880 }}>
       {words.map((w, i) => {
         const active = t >= w.start && t < w.end;
+        const popStart = w.start * 30 - 2;
+        const pop = interpolate(frame, [popStart, popStart + 9], [0, 1], {
+          easing: backOut17,
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+        const opacity = interpolate(frame, [popStart, popStart + 3], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        });
+        const scale = 0.6 + 0.4 * pop;
+        // Space lives OUTSIDE the inline-block span: a trailing space inside
+        // an inline-block collapses, which jammed the words together.
         return (
-          <span key={i} style={{ color: active ? YELLOW : "#e2e8f0", fontWeight: active ? 700 : 400 }}>
-            {w.text}{" "}
-          </span>
+          <React.Fragment key={i}>
+            <span style={{ display: "inline-block", transform: `scale(${scale})`, opacity, color: active ? YELLOW : "#e2e8f0", fontWeight: active ? 700 : 400 }}>
+              {w.text}
+            </span>{" "}
+          </React.Fragment>
         );
       })}
     </div>
