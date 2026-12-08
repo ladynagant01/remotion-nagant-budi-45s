@@ -1,0 +1,26 @@
+CREDITS — WaTanpaSimpanV3 (WA Tanpa Simpan Nomor, v3 — Nagan & Budi, 60 dtk)
+Video untuk TikTok / Instagram / YouTube. SFX dari Mixkit (Mixkit Free License):
+
+- "Message pop alert" — pop-message-alert.mp3 — https://mixkit.co/free-sound-effects/discover/pops/
+- "Cartoon bubble pop" — pop-cartoon-bubble.mp3 — https://mixkit.co/free-sound-effects/discover/pops/
+- "Fast whoosh transition" — whoosh-fast-transition.mp3 — https://mixkit.co/free-sound-effects/discover/whoosh/
+- "Explainer video game reveal" — ding-game-reveal.mp3 — https://mixkit.co/free-sound-effects/discover/ding/
+- "Classic click" — click-classic.mp3 — https://mixkit.co/free-sound-effects/discover/click/
+- "Typing text on a smartphone" — typing-smartphone.mp3 — https://mixkit.co/free-sound-effects/discover/typing/
+- "Positive notification" — notif-positive.mp3 — https://mixkit.co/free-sound-effects/notification/
+  (dipakai sebagai SOUND EFFECT NOTIF HANDPHONE saat chat terbuka 38,35 dtk dan di CTA 52,15 dtk;
+  file asli 2,80 dtk, di-trim ke 1,2 dtk dengan fade-out agar tidak menutupi dialog)
+
+Diunduh tapi tidak dipakai di mix akhir:
+- "Bell notification" — notif-bell.mp3 — https://mixkit.co/free-sound-effects/notification/
+  (alternatif notif, 3,36 dtk — terlalu panjang untuk bunyi notif HP)
+
+Mixkit Free License: free to use in videos (YouTube, social, online ads). No credit required,
+but listed here as proof of source. Do not redistribute the raw files on their own.
+Licence page checked: https://mixkit.co/license/#sfxFree — SFX free for web, social, podcasts,
+games, films; redistribution of the raw file on its own is not allowed.
+
+Voiceover: ElevenLabs, suara "Ezan - Natural", dari file yang dikirim Lady:
+ElevenLabs_2026-12-07T11_34_32_Ezan_-_Natural_pvc_s50_sim75_v4.mp3 (85,97 dtk),
+diringkas menjadi voiceover-60s.mp3 (60,00 dtk) tanpa re-record dan tanpa perubahan
+kecepatan/pitch. Tanpa musik latar.

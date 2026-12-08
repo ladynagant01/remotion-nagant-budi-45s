@@ -1,0 +1,200 @@
+[0.00-2.84] 12-17 detik, Nagan datang.
+   0.00-0.32  12
+   0.32-1.28 -17
+   1.28-1.72  detik,
+   2.02-2.30  Nagan
+   2.30-2.84  datang.
+[3.28-6.38] Nagan, eh, ngapain sih repot-repot disimpen?
+   3.28-3.70  Nagan,
+   4.22-4.42  eh,
+   4.76-5.16  ngapain
+   5.16-5.36  sih
+   5.36-5.64  repot
+   5.64-5.86 -repot
+   5.86-6.38  disimpen?
+[6.94-10.54] 18-45 detik, tutorial 3 langkah.
+   6.94-7.30  18
+   7.30-8.40 -45
+   8.40-9.00  detik,
+   9.26-9.54  tutorial
+   9.54-10.08  3
+   10.08-10.54  langkah.
+[11.06-14.26] Nagan, bisa dong, nih, gue kasih tahu caranya.
+   11.06-11.38  Nagan,
+   11.90-12.26  bisa
+   12.26-12.66  dong,
+   12.96-13.10  nih,
+   13.30-13.40  gue
+   13.40-13.60  kasih
+   13.60-13.86  tahu
+   13.86-14.26  caranya.
+[14.70-15.46] Gampang banget.
+   14.70-15.16  Gampang
+   15.16-15.46  banget.
+[15.98-18.40] Langkah 1, buka browser di hape kamu.
+   15.98-16.22  Langkah
+   16.22-16.56  1,
+   17.00-17.24  buka
+   17.24-17.64  browser
+   17.64-17.88  di
+   17.88-18.08  hape
+   18.08-18.40  kamu.
+[18.98-29.44] Langkah 2, ketik link WA.me garis miring 6281234567890 di kolom pencarian.
+   18.98-19.28  Langkah
+   19.28-19.58  2,
+   20.10-20.38  ketik
+   20.38-20.68  link
+   20.68-21.38  WA
+   21.38-22.38 .me
+   22.38-22.92  garis
+   22.92-23.36  miring
+   23.36-28.34  6281234567890
+   28.34-28.70  di
+   28.70-28.94  kolom
+   28.94-29.44  pencarian.
+[29.96-32.86] Langkah 3, ketuk tombol lanjutkan ke chat.
+   29.96-30.32  Langkah
+   30.32-30.60  3,
+   31.04-31.38  ketuk
+   31.38-31.78  tombol
+   31.78-32.46  lanjutkan
+   32.46-32.62  ke
+   32.62-32.86  chat.
+[33.26-37.14] Nagan, udah, sekarang kamu bisa langsung masuk ke chat WhatsApp
+   33.26-33.60  Nagan,
+   34.10-34.36  udah,
+   34.88-35.30  sekarang
+   35.30-35.60  kamu
+   35.60-35.80  bisa
+   35.80-36.08  langsung
+   36.08-36.36  masuk
+   36.36-36.58  ke
+   36.58-36.72  chat
+   36.72-37.14  WhatsApp
+[37.14-38.68] tanpa perlu simpan nomor dulu.
+   37.14-37.60  tanpa
+   37.60-37.86  perlu
+   37.86-38.10  simpan
+   38.10-38.38  nomor
+   38.38-38.68  dulu.
+[39.14-42.94] Iya dong, ini namanya fitur resmi WhatsApp, klik to chat.
+   39.14-39.48  Iya
+   39.48-39.82  dong,
+   40.30-40.52  ini
+   40.52-40.94  namanya
+   40.94-41.24  fitur
+   41.24-41.46  resmi
+   41.46-41.94  WhatsApp,
+   42.24-42.44  klik
+   42.44-42.62  to
+   42.62-42.94  chat.
+[43.28-47.14] Jadi kamu bisa chat seseorang tanpa harus menyimpan nomornya ke kontak.
+   43.28-43.70  Jadi
+   43.70-44.10  kamu
+   44.10-44.32  bisa
+   44.32-44.58  chat
+   44.58-45.12  seseorang
+   45.12-45.62  tanpa
+   45.62-45.84  harus
+   45.84-46.18  menyimpan
+   46.18-46.60  nomornya
+   46.60-46.72  ke
+   46.72-47.14  kontak.
+[47.50-51.16] Makanya, save video ini buat nanti, biar nggak ribet lagi.
+   47.50-48.10  Makanya,
+   48.60-48.84  save
+   48.84-49.14  video
+   49.14-49.38  ini
+   49.38-49.54  buat
+   49.54-50.00  nanti,
+   50.26-50.44  biar
+   50.44-50.56  nggak
+   50.56-50.76  ribet
+   50.76-51.16  lagi.
+[51.72-53.90] 0-5 detik, Budi panik.
+   51.72-52.04  0
+   52.04-52.58 -5
+   52.58-52.94  detik,
+   53.18-53.50  Budi
+   53.50-53.90  panik.
+[54.22-56.90] Budi, ya ampun, kontak hape gue penuh
+   54.22-54.56  Budi,
+   54.94-55.08  ya
+   55.08-55.48  ampun,
+   55.76-56.02  kontak
+   56.02-56.24  hape
+   56.24-56.44  gue
+   56.44-56.90  penuh
+[56.90-59.30] gara-gara nyimpan nomor penjual yang cuma di chat sekali.
+   56.90-57.16  gara
+   57.16-57.32 -gara
+   57.32-57.62  nyimpan
+   57.62-57.86  nomor
+   57.86-58.24  penjual
+   58.24-58.38  yang
+   58.38-58.58  cuma
+   58.58-58.72  di
+   58.72-58.86  chat
+   58.86-59.30  sekali.
+[59.88-62.56] 6-11 detik, Budi makin ribet.
+   59.88-60.22  6
+   60.22-60.90 -11
+   60.90-61.24  detik,
+   61.50-61.80  Budi
+   61.80-62.16  makin
+   62.16-62.56  ribet.
+[62.92-65.82] Budi, harus simpan nomor dulu, kasih nama.
+   62.92-63.24  Budi,
+   63.56-63.78  harus
+   63.78-64.02  simpan
+   64.02-64.36  nomor
+   64.36-64.76  dulu,
+   65.08-65.26  kasih
+   65.26-65.82  nama.
+[66.10-68.90] Terus nanti kalau mau chat lagi, malah lupa nyimpennya dimana.
+   66.10-66.30  Terus
+   66.30-66.48  nanti
+   66.48-66.66  kalau
+   66.66-66.84  mau
+   66.84-67.00  chat
+   67.00-67.38  lagi,
+   67.60-67.74  malah
+   67.74-68.08  lupa
+   68.08-68.52  nyimpennya
+   68.52-68.90  dimana.
+[69.18-69.94] Ribet banget.
+   69.18-69.50  Ribet
+   69.50-69.94  banget.
+[70.46-72.68] Lah, emang bisa chat tanpa simpan nomor.
+   70.46-70.58  Lah,
+   71.00-71.14  emang
+   71.14-71.44  bisa
+   71.44-71.80  chat
+   71.80-72.04  tanpa
+   72.04-72.26  simpan
+   72.26-72.68  nomor.
+[73.10-76.18] 46-55 detik, Budi terkejut.
+   73.10-73.54  46
+   73.54-74.60 -55
+   74.60-75.14  detik,
+   75.32-75.68  Budi
+   75.68-76.18  terkejut.
+[76.60-78.82] Lah, serius, langsung kebuka gini.
+   76.60-76.76  Lah,
+   77.00-77.48  serius,
+   77.86-78.12  langsung
+   78.12-78.40  kebuka
+   78.40-78.82  gini.
+[79.28-83.48] 56-60 detik, closing garis miring CTA.
+   79.28-79.96  56
+   79.96-80.76 -60
+   80.76-81.24  detik,
+   81.38-81.78  closing
+   81.78-82.20  garis
+   82.20-82.56  miring
+   82.56-83.48  CTA.
+[83.92-85.64] Wah, baru tahu gue.
+   83.92-84.30  Wah,
+   84.64-84.82  baru
+   84.82-85.26  tahu
+   85.26-85.64  gue.

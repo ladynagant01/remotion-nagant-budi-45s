@@ -1,0 +1,13 @@
+import { bundle } from "@remotion/bundler";
+import { renderStill, selectComposition } from "@remotion/renderer";
+import path from "node:path";
+import fs from "node:fs";
+process.env.TEMP = process.env.TMP = process.env.REMOTION_TMP = "/home/hatch/workspace/shorts/nagan-budi-bridge/remotion-tmp";
+fs.mkdirSync(process.env.REMOTION_TMP, { recursive: true });
+const browserExecutable = "/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome";
+const chromiumOptions = { gl: "swangle", flags: { "enable-unsafe-swiftshader": true, "ignore-gpu-blocklist": true, "disable-dev-shm-usage": true } };
+const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), publicDir: path.resolve("public") });
+const composition = await selectComposition({ serveUrl, id: process.argv[2], browserExecutable, chromiumOptions });
+const onBrowserLog = (l) => { console.log(`[${l.type}]`, l.text.slice(0, 200)); };
+await renderStill({ composition, serveUrl, frame: Number(process.argv[3] || 30), output: process.argv[4], imageFormat: "jpeg", jpegQuality: 88, scale: 0.5, browserExecutable, chromiumOptions, timeoutInMilliseconds: 300000, onBrowserLog });
+console.log("done");
