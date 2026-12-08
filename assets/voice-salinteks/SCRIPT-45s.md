@@ -1,11 +1,24 @@
 # Salin Teks dari Foto — Naskah 45 detik (Part 2)
 
 Serial tutorial Nagan & Budi. Part 1: WA Tanpa Simpan Nomor.
-Format: Remotion 2D kinetik, 1080x1920, 30fps, 1350 frame.
-Voiceover: 2 suara edge-tts — Nagan `id-ID-GadisNeural`, Budi `id-ID-ArdiNeural`,
-rate natural +0% (suara Indonesia edge-tts terukur ~1,4 kata/detik pada rate normal,
-bukan 3,7 kata/detik seperti naskah Inggris — jadi naskah dipadatkan ke 76 kata).
-Target durasi voiceover: 44–46 detik (termasuk jeda antarbaris).
+Format: Remotion 2D kinetik, 1080x1920, 30fps, 1140 frame (38,0 dtk —
+dulu 1350 frame/45 dtk; dipendekkan 2026-12-09 karena voiceover ElevenLabs
+lebih cepat, lihat catatan suara di bawah).
+Voiceover: 2 suara ElevenLabs — Nagan `Jessica` (premade, cgSgspJ2msm6clMCkdW9),
+Budi `Liam` (premade, TX3LPaxmHKxFdv7VOQHJ), model `eleven_multilingual_v2`,
+stability 0.5, similarity_boost 0.75 (sama seperti v3).
+CATATAN 2026-12-09: suara yang direncanakan semula, Ezan - Natural
+(HMNyu7lRACFo8FL3ukjz) untuk Budi dan Bilqis - Soft Indonesian Teacher
+(2VE0JIz5RaSILHCaAfav) untuk Nagan, DITOLAK API ElevenLabs dengan
+`402 paid_plan_required` — akun Lady paket gratis tidak boleh memakai
+library/professional voices via API (hanya via website). Premade voices
+(Liam/Jessica) jalan via API. Bila Lady upgrade paket atau generate di
+website, VO bisa diganti Ezan + Bilqis dengan re-timing ulang.
+Suara Indonesia ElevenLabs terukur ~2,4 kata/detik (vs edge-tts ~1,4) —
+total voiceover 37,30 dtk + jeda antarbaris 1,002 dtk = 38,00 dtk.
+Voiceover edge-tts lama disimpan sebagai backup
+(`voiceover-45s-edge-tts.mp3`, `final-mix-45s-edge-tts.mp3`, `words-edge-tts.json`).
+Target durasi voiceover: 38,00 detik (termasuk jeda antarbaris).
 
 ## Fakta yang diverifikasi (diakses 2026-12-08)
 - Android: buka foto di Google Foto → ketuk ikon Lens → pilih teks → Salin.
