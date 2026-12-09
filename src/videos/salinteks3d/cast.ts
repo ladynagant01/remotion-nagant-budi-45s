@@ -7,10 +7,10 @@
 // vs the old hand-tuned literals, except "Wah" shot 9: grin lands 1 f later).
 import * as THREE from "three";
 import {
-  Pen, bodyFront, bodySide, NAGAN, BUDI, fxContact, fxShadow, fxRing,
+  Pen, bodyFront, bodySide, NAGAN, BUDI, fxContact, fxShadow,
   Outfit, Expr, FrontOpts, SideOpts,
 } from "./toon";
-import { FPS, clamp01, naganAt, BUDI_AT, NAGAN_ENTER_START, NAGAN_ENTER_END, LENS_TAP, SALIN_TAP, wordSec } from "./story";
+import { FPS, clamp01, smooth, naganAt, BUDI_AT, NAGAN_ENTER_START, NAGAN_ENTER_END, wordSec } from "./story";
 import { NOINK } from "./ink";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 
@@ -190,13 +190,17 @@ export type Stage = { places: Place[]; fx: FxPlace[] };
 /** Budi's expression + pose per shot (t = seconds). Word onsets from words.json. */
 const budi = (id: number, t: number): { expr: Expr; prop: FrontOpts["prop"]; look: number; tilt: number; facing: 0 | -1 | 1 } => {
   const L = LEAD;
+  // smooth 0.3 s blend around a switch instant (head tilt eases instead of snapping)
+  const blendAt = (at: number) => smooth((t - (at - 0.15)) / 0.3);
   switch (id) {
-    case 1: // hook: "Capek banget! Foto tulisan segini..." (0.00-4.60)
-      if (t < wordSec(1, "Foto") + 5 / FPS - L) return { expr: "shock", prop: "handsFace", look: 0, tilt: -3, facing: 0 };
-      return { expr: "nervous", prop: "handsFace", look: 0, tilt: -2, facing: 0 };
-    case 2: // ribet: "Setengah jam, baru separuh halaman!" (5.06-7.14)
-      if (t < wordSec(2, "baru") - 1 / FPS - L) return { expr: "nervous", prop: null, look: 0, tilt: 0, facing: 0 };
-      return { expr: "pained", prop: "handsFace", look: 0, tilt: -3, facing: 0 }; // "baru" f 181
+    case 1: { // hook: "Capek banget! Foto tulisan segini..." (0.00-4.60) — holds his phone while typing
+      const sw = wordSec(1, "Foto") + 5 / FPS;
+      return { expr: t < sw - L ? "shock" : "nervous", prop: "phone", look: 0, tilt: -3 + blendAt(sw), facing: 0 };
+    }
+    case 2: { // ribet: "Setengah jam, baru separuh halaman!" (5.06-7.14) — phone in hand, head sinks
+      const sw = wordSec(2, "baru") - 1 / FPS;
+      return { expr: t < sw - L ? "nervous" : "pained", prop: "phone", look: 0, tilt: -3 * blendAt(sw), facing: 0 };
+    }
     case 3: // listening to Nagan: "Ngapain diketik manual?..." (7.60-13.07)
       if (t < wordSec(3, "tulisannya") - 2 / FPS - L) return { expr: "relief", prop: null, look: -1, tilt: 0, facing: -1 };
       return { expr: "smile", prop: null, look: -1, tilt: 0, facing: -1 }; // "tulisannya" lands: he gets it
@@ -214,9 +218,9 @@ const budi = (id: number, t: number): { expr: Expr; prop: FrontOpts["prop"]; loo
     case 8: // listening: "Cek dulu angkanya, kadang salah baca." (33.71-36.61)
       if (t < wordSec(8, "salah") - 1 / FPS - L) return { expr: "relief", prop: null, look: -1, tilt: 0, facing: -1 };
       return { expr: "smile", prop: null, look: -1, tilt: 0, facing: -1 }; // "salah" lands: he nods along
-    case 9: // Budi tries it: "Gue coba sekarang. Wah, langsung kesalin semua!" (37.07-40.81)
-      if (t < wordSec(9, "Wah") - L) return { expr: "smile", prop: null, look: 0, tilt: 0, facing: 0 };
-      return { expr: "grin", prop: null, look: 0, tilt: 0, facing: 0 }; // "Wah" lands
+    case 9: // Budi tries it: "Gue coba sekarang. Wah, langsung kesalin semua!" (37.07-40.81) — phone in hand
+      if (t < wordSec(9, "Wah") - L) return { expr: "smile", prop: "phone", look: 0, tilt: 0, facing: 0 };
+      return { expr: "grin", prop: "phone", look: 0, tilt: 0, facing: 0 }; // "Wah" lands
     default: // shot 10: CTA "Coba sekarang, tag teman..." (41.27-44.70) — nodding along
       if (t < wordSec(10, "tag") - 2 / FPS - L) return { expr: "smile", prop: null, look: -1, tilt: 0, facing: -1 };
       return { expr: "grin", prop: null, look: -1, tilt: 0, facing: -1 }; // "tag" lands
@@ -244,7 +248,9 @@ const nagan = (id: number, f: number, t: number, cam: CamInfo): { place: Place; 
     return { place: person(cam, who, x, y, z, { side: true, mirror: true }, {}, so), walking: true };
   }
   const waving = id === 3 && f >= NAGAN_ENTER_END && f < NAGAN_ENTER_END + 48;
-  const fo: FrontOpts = { mode: "stand", expr, blink: lidAt(t, 7), facing: 1, look: 1, wave: waving ? q(Math.sin(t * 9), 30) : undefined };
+  // wave arm ramps up over 12 f so it doesn't snap from rest to full wave
+  const waveK = waving ? smooth((f - NAGAN_ENTER_END) / 12) : 0;
+  const fo: FrontOpts = { mode: "stand", expr, blink: lidAt(t, 7), facing: 1, look: 1, wave: waving ? q(Math.sin(t * 9) * waveK, 30) : undefined };
   return { place: person(cam, who, x, y, z, { side: false, mirror: false }, fo, {}), walking: false };
 };
 
@@ -252,28 +258,27 @@ export const stage = (id: number, t: number, cam: CamInfo): Stage => {
   const out: Stage = { places: [], fx: [] };
   const f = Math.round(t * FPS);
   findSun(cam, SUN);
+  // gentle breathing bob (±1 cm, 0.3 Hz) so standing characters are never frozen —
+  // applied to the card position, not the drawing, so it costs no canvas redraw
+  const idleBob = 0.01 * Math.sin(t * 2 * Math.PI * 0.3);
   // Budi
   const b = budi(id, t);
   const fo: FrontOpts = { mode: "stand", expr: b.expr, prop: b.prop, look: b.look, tilt: b.tilt, facing: b.facing,
     blink: lidAt(t, 3, id === 1 ? [wordSec(1, "Capek"), wordSec(1, "Foto") + 5 / FPS] : id === 2 ? [wordSec(2, "baru") - 1 / FPS] : id === 6 ? [wordSec(6, "Lah")] : id === 9 ? [wordSec(9, "Wah")] : []) };
-  out.places.push(person(cam, { i: 3, o: BUDI, okey: "budi" }, BUDI_AT[0], BUDI_AT[1], BUDI_AT[2], { side: false, mirror: false }, fo, {}));
+  const bp = person(cam, { i: 3, o: BUDI, okey: "budi" }, BUDI_AT[0], BUDI_AT[1], BUDI_AT[2], { side: false, mirror: false }, fo, {});
+  bp.y += idleBob;
+  out.places.push(bp);
   blob(out, BUDI_AT[0], BUDI_AT[1], BUDI_AT[2]);
   // Nagan (two-shots: 3 entrance, 4, 5, 7, 8, 9, 10)
   if ([3, 4, 5, 7, 8, 9, 10].includes(id)) {
     const n = nagan(id, f, t, cam);
+    if (!n.walking) n.place.y += 0.01 * Math.sin((t + 1.3) * 2 * Math.PI * 0.3); // offset phase: not in sync with Budi
     out.places.push(n.place);
     blob(out, naganAt(f)[0], 0, naganAt(f)[2]);
   }
-  // Tap rings above the phone: Lens (shot 4) and Salin (shot 5) — frames from story.ts (word-anchored).
-  // fxRing draws on a 600x600 canvas — cw/ch must be 600, else only clipped arcs show.
-  const tap = (tapF: number) => {
-    if (f >= tapF - 3 && f < tapF + 17) {
-      const k = (f - (tapF - 3)) / 20;
-      out.fx.push({ key: `tapring|${tapF}|${f}`, cw: 600, ch: 600, draw: (p) => fxRing(p, k), x: 1.75, y: 0.68, z: 1.35, w: 0.16, h: 0.16, soft: true });
-    }
-  };
-  if (id === 4) tap(LENS_TAP);
-  if (id === 5) tap(SALIN_TAP);
+  // Tap ripples now live ON the phone screen (world.ts drawOne) — they land exactly
+  // on the Lens/Salin buttons by construction; the old 3D billboard ring at the
+  // phone centre was removed (it floated mid-phone and never touched a button).
   return out;
 };
 export { FPS };

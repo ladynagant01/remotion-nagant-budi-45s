@@ -8,7 +8,7 @@
 // and scaled with the output size.
 import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, Composition, continueRender, delayRender, getInputProps, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Composition, continueRender, delayRender, getInputProps, interpolate, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, ToneMappingEffect, ToneMappingMode } from "postprocessing";
@@ -19,6 +19,57 @@ import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
 import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt } from "./story";
+import { SALIN_LINES, SALIN_WORDS } from "../../salinTeksData";
+
+/** GSAP back.out(1.7) — overshoot then settle (gsap-skills), same as the 2D version. */
+const backOut17 = (t: number) => {
+  const c1 = 1.7;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+
+/** Kinetic subtitle overlay (new — the 3D version had none). Current line's words,
+ * active word yellow; each word pops (back.out(1.7)) 2 frames before it is heard.
+ * Poppins Bold ~88 px — BIG on purpose (Lady: subtitle kecil di shot Godot v3
+ * dan di sini tidak ada sama sekali). Sits above the 3D canvas, below nothing. */
+const KineticSub3D: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = f / 30;
+  const line = SALIN_LINES.find((l) => t >= l.start - 0.1 && t < l.end + 0.3) ?? null;
+  if (!line) return null;
+  const words = SALIN_WORDS.filter((w) => w.line === line.line);
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", pointerEvents: "none" }}>
+      {/* dark scrim pill behind the text: the subtitle must stay readable over the
+          BRIGHT phone screen too (p-660 QA: white on white was low-contrast) */}
+      <div style={{ display: "inline-block", marginBottom: 140, maxWidth: 1000, backgroundColor: "rgba(8, 12, 28, 0.45)", borderRadius: 28, padding: "14px 30px", fontFamily: "'Poppins', sans-serif", fontSize: 88, lineHeight: 1.18, textAlign: "center", color: "#f2f5f9", fontWeight: 600, textShadow: "0 2px 0 rgba(0,0,0,0.55), 0 8px 30px rgba(0,0,0,0.8)" }}>
+        {words.map((w, i) => {
+          const active = t >= w.start && t < w.end;
+          const popStart = w.start * 30 - 2;
+          const pop = interpolate(f, [popStart, popStart + 9], [0, 1], {
+            easing: backOut17,
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          });
+          const opacity = interpolate(f, [popStart, popStart + 3], [0, 1], {
+            extrapolateLeft: "clamp",
+            extrapolateRight: "clamp",
+          });
+          const scale = 0.6 + 0.4 * pop;
+          // Space lives OUTSIDE the inline-block span: a trailing space inside
+          // an inline-block collapses, which jams the words together.
+          return (
+            <React.Fragment key={i}>
+              <span style={{ display: "inline-block", transform: `scale(${scale})`, opacity, color: active ? "#facc15" : "#f2f5f9", fontWeight: active ? 800 : 600 }}>
+                {w.text}
+              </span>{" "}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 export const SALINTEKS3D_FRAMES = TOTAL;
 
@@ -112,6 +163,7 @@ export const SalinTeksFoto3DShort: React.FC = () => {
     <AbsoluteFill style={{ background: "#16283d" }}>
       {layersAt(f).map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} />)}
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
+      <KineticSub3D />
     </AbsoluteFill>
   );
 };

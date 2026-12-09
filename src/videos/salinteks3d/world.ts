@@ -10,7 +10,7 @@ import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
-import { FPS, D0, SHOTS, camAt, phoneStateAt, type PhoneState } from "./story";
+import { FPS, D0, SHOTS, camAt, phoneStateAt, wordFrame, clamp01, type PhoneState } from "./story";
 
 export const loadKit = (): Promise<Kit> => Promise.resolve({}); // no Kenney GLBs in the room
 
@@ -141,7 +141,7 @@ export class World {
     this.phoneTex = new THREE.CanvasTexture(this.phoneCv);
     this.phoneTex.colorSpace = THREE.SRGBColorSpace;
     this.phoneTex.center.set(0.5, 0.5); this.phoneTex.rotation = Math.PI;
-    this.drawPhone(phoneStateAt(0));
+    this.drawPhone(0);
     const phone = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.32),
       new THREE.MeshBasicMaterial({ map: this.phoneTex }));
     phone.position.set(1.75, 0.645, 1.35); phone.rotation.set(-Math.PI / 2 + 0.03, 0, 0.12); phone.layers.set(NOINK);
@@ -154,29 +154,60 @@ export class World {
     R.add(phoneBody);
   }
 
-  /** Phone screen for the tutorial insert shots (canvas 512x1024, drawn once per state). */
+  /** Phone screen for the tutorial insert shots (canvas 512x1024, redrawn EVERY frame).
+   * WA-style living screen: progressive reveals, blinking cursor, pulsing buttons,
+   * press-scale on taps, 6-frame crossfades between states. Boundaries come from
+   * story.ts word anchors so a re-timed VO keeps them. */
   private phoneState: PhoneState | null = null;
-  private drawPhone(state: PhoneState) {
+  private stateBoundaries(): number[] {
+    // frames where the phone state changes (photo starts at 0) — must mirror phoneStateAt
+    return [0, wordFrame(4, "ketuk") - 2, wordFrame(5, "blok") - 2, wordFrame(5, "Salin") - 2,
+      wordFrame(5, "tempel") - 2, wordFrame(7, "iPhone") + 2, wordFrame(8, "Cek") + 2, wordFrame(9, "Gue") + 2];
+  }
+  private phoneStateStart(f: number): number {
+    let s = 0;
+    for (const b of this.stateBoundaries()) if (f >= b) s = b;
+    return s;
+  }
+  private drawPhone(f: number) {
+    const state = phoneStateAt(f);
+    const fade = clamp01((f - this.phoneStateStart(f)) / 6);
+    const prev = this.phoneState;
+    if (fade < 1 && prev !== null && prev !== state) {
+      this.drawOne(prev, f, 1 - fade); // outgoing state fades out
+      this.drawOne(state, f, fade); // incoming state fades in
+    } else {
+      this.drawOne(state, f, 1);
+    }
+    this.phoneState = state;
+    this.phoneTex.needsUpdate = true;
+  }
+  /** Draw one phone state at frame f with the given alpha (0..1). All animation
+   * is a pure function of f so stills stay deterministic. */
+  private drawOne(state: PhoneState, f: number, alpha: number) {
     const g = this.phoneCtx, W = 512, H = 1024;
+    g.save(); g.globalAlpha = alpha;
     g.textBaseline = "middle"; g.textAlign = "left";
     const rr = (x: number, y: number, w: number, h: number, r: number) => {
       g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
       g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
     };
     const NOTE = ["Beras 5 kg", "Gula 2 kg", "Kopi 1 bungkus"];
-    // cream paper note — same content as the 2D version's NotePhoto
-    const noteCard = (highlight: boolean) => {
+    // cream paper note — same content as the 2D version's NotePhoto.
+    // n = how many rows are highlighted (0..4: 3 items + TOTAL) — revealed
+    // progressively while Nagan says "blok teksnya"
+    const noteCard = (n: number) => {
       g.fillStyle = "#fffbe6"; rr(24, 140, 464, 580, 28); g.fill();
       g.fillStyle = "#1f2937"; g.font = "bold 54px sans-serif";
       g.fillText("BELANJA", 52, 212);
       g.font = "44px sans-serif"; g.fillStyle = "#334155";
       NOTE.forEach((t, i) => {
         const y = 300 + i * 68;
-        if (highlight) { g.fillStyle = "#facc15"; g.fillRect(40, y - 32, 432, 58); g.fillStyle = "#334155"; }
+        if (i < n) { g.fillStyle = "#facc15"; g.fillRect(40, y - 32, 432, 58); g.fillStyle = "#334155"; }
         g.fillText(t, 52, y);
       });
       const ty = 514;
-      if (highlight) { g.fillStyle = "#facc15"; g.fillRect(40, ty - 32, 432, 58); g.fillStyle = "#1f2937"; }
+      if (n >= 4) { g.fillStyle = "#facc15"; g.fillRect(40, ty - 32, 432, 58); g.fillStyle = "#1f2937"; }
       g.font = "bold 48px sans-serif";
       g.fillText("TOTAL Rp 87.500", 52, ty);
     };
@@ -189,38 +220,96 @@ export class World {
       g.fillStyle = "#202124"; g.font = "bold 34px sans-serif";
       g.fillText(title, 24, 92);
     };
-    const chatBase = (checkTotal: boolean) => {
+    const CHAT_LINES: [string, number, boolean][] = [
+      ["BELANJA", 210, true], ["Beras 5 kg", 268, false], ["Gula 2 kg", 322, false],
+      ["Kopi 1 bungkus", 376, false], ["TOTAL Rp 87.500", 440, true],
+    ];
+    const chatBase = (checkTotal: boolean, lines: number, cursor: boolean) => {
       g.fillStyle = "#0b141a"; g.fillRect(0, 0, W, H);
       g.fillStyle = "#075e54"; g.fillRect(0, 0, W, 110);
       g.beginPath(); g.arc(48, 55, 30, 0, Math.PI * 2); g.fillStyle = "#d9fdd3"; g.fill();
       g.fillStyle = "#25d366"; g.font = "bold 30px sans-serif"; g.textAlign = "center"; g.fillText("C", 48, 56); g.textAlign = "left";
       g.fillStyle = "#ffffff"; g.font = "bold 40px sans-serif"; g.fillText("Catatan", 90, 48);
       g.fillStyle = "#bfe3d8"; g.font = "28px sans-serif"; g.fillText("online", 90, 86);
-      g.fillStyle = "#005c4b"; rr(40, 160, 432, 340, 24); g.fill();
-      g.fillStyle = "#e9edef"; g.font = "bold 40px sans-serif"; g.fillText("BELANJA", 64, 210);
-      g.font = "40px sans-serif";
-      g.fillText("Beras 5 kg", 64, 268); g.fillText("Gula 2 kg", 64, 322); g.fillText("Kopi 1 bungkus", 64, 376);
-      if (checkTotal) { g.fillStyle = "#facc15"; g.fillRect(56, 412, 400, 56); g.fillStyle = "#0f172a"; }
-      g.font = "bold 40px sans-serif"; g.fillText("TOTAL Rp 87.500", 64, 440);
+      if (lines >= 1) {
+        g.fillStyle = "#005c4b"; rr(40, 160, 432, 340, 24); g.fill();
+        g.fillStyle = "#e9edef";
+        for (let i = 0; i < Math.min(lines, 5); i++) {
+          const [txt, y, bold] = CHAT_LINES[i];
+          g.font = `${bold ? "bold " : ""}40px sans-serif`;
+          if (i === 4 && checkTotal) { g.fillStyle = "#facc15"; g.fillRect(56, 412, 400, 56); g.fillStyle = "#0f172a"; }
+          g.fillText(txt, 64, y);
+          g.fillStyle = "#e9edef";
+        }
+        // blinking cursor after the last revealed line, while still "typing"
+        if (cursor && lines < 5 && Math.floor(f / 15) % 2 === 0) {
+          const [txt, y, bold] = CHAT_LINES[lines - 1];
+          g.font = `${bold ? "bold " : ""}40px sans-serif`;
+          const w = g.measureText(txt).width;
+          g.fillStyle = "#e9edef"; g.fillRect(64 + w + 8, y - 20, 4, 40);
+        }
+      }
       g.fillStyle = "#202c33"; rr(24, 920, 464, 72, 36); g.fill();
       g.fillStyle = "#8696a0"; g.font = "30px sans-serif"; g.fillText("Ketik pesan", 48, 956);
+    };
+    // Google Photos bottom bar with the Lens button (photo + lens states)
+    const lensBar = (scale: number, pressed: boolean) => {
+      g.fillStyle = "#ffffff"; g.fillRect(0, 900, W, 124);
+      g.save(); g.translate(256, 962); g.scale(scale, scale);
+      g.fillStyle = pressed ? "#1d9e4b" : "#25d366";
+      g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#ffffff"; g.font = "bold 40px sans-serif"; g.textAlign = "center"; g.fillText("◉", 0, 2); g.textAlign = "left";
+      g.restore();
+    };
+    // tap ripple expanding from a canvas point, k 0..1 — drawn ON the screen, so it
+    // always lands exactly on the button (no 3D world-coordinate guessing)
+    const ripple = (cx: number, cy: number, k: number) => {
+      if (k <= 0 || k >= 1) return;
+      g.save();
+      g.strokeStyle = `rgba(37, 99, 235, ${(0.9 * (1 - k)).toFixed(3)})`;
+      g.lineWidth = 6;
+      g.beginPath(); g.arc(cx, cy, 12 + k * 78, 0, Math.PI * 2); g.stroke();
+      g.restore();
+    };
+    const backOut = (u: number) => 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2);
+    const LENS_TAP_F = wordFrame(4, "Lens"); // 582 — tap lands on the word "Lens"
+    const SALIN_TAP_F = wordFrame(5, "Salin"); // 692
+    const SEL_START = wordFrame(5, "blok") - 2; // 646
+    const PASTE_START = wordFrame(5, "tempel") - 2; // 718
+    const LIVE_PILL_F = wordFrame(7, "tekan"); // 911 — "tekan tulisannya"
+    const CHECK_OK_F = wordFrame(8, "angkanya") + 19; // 1040 — near the end of "angkanya"
+    // Lens button: pulses from "Dua," (f 544) until the tap, dips while pressed
+    const lensScale = (f >= 544 && f < LENS_TAP_F) ? 1 + 0.05 * Math.sin(f * 0.3)
+      : (f >= LENS_TAP_F && f < LENS_TAP_F + 4) ? 0.92 : 1;
+    const lensPressed = f >= LENS_TAP_F && f < LENS_TAP_F + 4;
+    // selection outline + corner handles around the revealed rows (a real selection, not random dots)
+    const selBox = (n: number) => {
+      if (n <= 0) return;
+      const top = 268, bot = 300 + (n - 1) * 68 + 26;
+      g.strokeStyle = "#2563eb"; g.lineWidth = 5;
+      rr(40, top, 432, bot - top, 12); g.stroke();
+      for (const [hx, hy] of [[40, top], [472, top], [40, bot], [472, bot]] as const) {
+        g.fillStyle = "#2563eb";
+        g.beginPath(); g.arc(hx, hy, 14, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = "#ffffff"; g.lineWidth = 4; g.stroke();
+      }
     };
     switch (state) {
       case "photo": {
         photoChrome("Google Foto");
-        noteCard(false);
-        // bottom bar with the Lens button (Google Photos)
-        g.fillStyle = "#ffffff"; g.fillRect(0, 900, W, 124);
-        g.fillStyle = "#25d366"; g.beginPath(); g.arc(256, 962, 40, 0, Math.PI * 2); g.fill();
-        g.fillStyle = "#ffffff"; g.font = "bold 40px sans-serif"; g.textAlign = "center"; g.fillText("◉", 256, 964); g.textAlign = "left";
+        noteCard(0);
+        lensBar(lensScale, lensPressed);
         break;
       }
       case "lens": {
         photoChrome("Google Foto");
-        noteCard(false);
-        // Lens chip + corner brackets around the note
-        g.fillStyle = "#25d366"; rr(296, 158, 172, 56, 28); g.fill();
-        g.fillStyle = "#ffffff"; g.font = "bold 36px sans-serif"; g.textAlign = "center"; g.fillText("◉ Lens", 382, 187); g.textAlign = "left";
+        noteCard(0);
+        // Lens chip (pulses gently) + corner brackets around the note
+        const chipPulse = 1 + 0.04 * Math.sin(f * 0.15);
+        g.save(); g.translate(382, 187); g.scale(chipPulse, chipPulse);
+        g.fillStyle = "#25d366"; rr(-86, -28, 172, 56, 28); g.fill();
+        g.fillStyle = "#ffffff"; g.font = "bold 36px sans-serif"; g.textAlign = "center"; g.fillText("◉ Lens", 0, 1); g.textAlign = "left";
+        g.restore();
         g.strokeStyle = "#25d366"; g.lineWidth = 8; g.lineCap = "round";
         const L = 46, m = 24, t = 140, r = 488, b = 720;
         g.beginPath();
@@ -229,46 +318,72 @@ export class World {
         g.moveTo(r, b - L); g.lineTo(r, b); g.lineTo(r - L, b);
         g.moveTo(m + L, b); g.lineTo(m, b); g.lineTo(m, b - L);
         g.stroke();
+        lensBar(lensScale, lensPressed);
+        ripple(256, 962, (f - (LENS_TAP_F - 3)) / 20);
         break;
       }
       case "select": {
         photoChrome("Google Foto");
-        noteCard(true);
-        // selection handles
-        g.fillStyle = "#2563eb";
-        g.beginPath(); g.arc(256, 126, 15, 0, Math.PI * 2); g.fill();
-        g.beginPath(); g.arc(256, 734, 15, 0, Math.PI * 2); g.fill();
+        // highlight rows appear one by one from "blok": 8 f per row
+        const n = Math.max(0, Math.min(4, Math.floor((f - SEL_START) / 8) + 1));
+        noteCard(n);
+        selBox(n);
         break;
       }
       case "salin": {
         photoChrome("Google Foto");
-        noteCard(true);
-        g.fillStyle = "#2563eb"; rr(106, 780, 300, 84, 42); g.fill();
-        g.fillStyle = "#ffffff"; g.font = "bold 44px sans-serif"; g.textAlign = "center"; g.fillText("Salin", 256, 823); g.textAlign = "left";
-        g.fillStyle = "#16a34a"; g.font = "bold 40px sans-serif"; g.textAlign = "center"; g.fillText("✓ Teks disalin!", 256, 920); g.textAlign = "left";
+        noteCard(4);
+        selBox(4);
+        // Salin button: press dip on the tap (f 692-696), then "✓ Teks disalin!"
+        const press = 1 - 0.12 * Math.sin(Math.PI * clamp01((f - SALIN_TAP_F) / 4));
+        g.save(); g.translate(256, 823); g.scale(press, press);
+        g.fillStyle = "#2563eb"; rr(-150, -42, 300, 84, 42); g.fill();
+        g.fillStyle = "#ffffff"; g.font = "bold 44px sans-serif"; g.textAlign = "center"; g.fillText("Salin", 0, 2); g.textAlign = "left";
+        g.restore();
+        ripple(256, 823, (f - (SALIN_TAP_F - 3)) / 18);
+        if (f >= 700) {
+          g.save(); g.globalAlpha = alpha * clamp01((f - 700) / 4);
+          g.fillStyle = "#16a34a"; g.font = "bold 40px sans-serif"; g.textAlign = "center"; g.fillText("✓ Teks disalin!", 256, 740); g.textAlign = "left";
+          g.restore();
+        }
         break;
       }
       case "paste": {
-        chatBase(false);
-        g.fillStyle = "#25d366"; g.font = "bold 36px sans-serif"; g.fillText("✓ Ditempel", 64, 560);
+        // chat lines paste in one by one (6 f per line) + blinking cursor, then "✓ Ditempel"
+        const lines = Math.max(0, Math.min(5, Math.floor((f - PASTE_START) / 6) + 1));
+        chatBase(false, lines, true);
+        if (f >= 748) {
+          g.save(); g.globalAlpha = alpha * clamp01((f - 748) / 4);
+          g.fillStyle = "#25d366"; g.font = "bold 36px sans-serif"; g.fillText("✓ Ditempel", 64, 560);
+          g.restore();
+        }
         break;
       }
       case "livetext": {
         photoChrome("Foto");
-        noteCard(false);
+        noteCard(0);
         g.strokeStyle = "#2563eb"; g.lineWidth = 6; rr(24, 140, 464, 580, 28); g.stroke();
-        g.fillStyle = "#ffffff"; rr(86, 800, 340, 76, 38); g.fill();
-        g.fillStyle = "#2563eb"; g.font = "bold 36px sans-serif"; g.textAlign = "center";
-        g.fillText("Salin  |  Pilih Semua", 256, 839); g.textAlign = "left";
+        if (f >= LIVE_PILL_F) { // the pill pops in with a back-out overshoot on "tekan"
+          const s = backOut(clamp01((f - LIVE_PILL_F) / 6));
+          g.save(); g.translate(256, 839); g.scale(s, s);
+          g.fillStyle = "#ffffff"; rr(-170, -38, 340, 76, 38); g.fill();
+          g.fillStyle = "#2563eb"; g.font = "bold 36px sans-serif"; g.textAlign = "center";
+          g.fillText("Salin  |  Pilih Semua", 0, 1); g.textAlign = "left";
+          g.restore();
+        }
         break;
       }
       case "check": {
-        chatBase(true);
-        g.fillStyle = "#facc15"; g.font = "bold 38px sans-serif"; g.fillText("✓ Angkanya cocok", 64, 560);
+        chatBase(true, 5, false);
+        if (f >= CHECK_OK_F) {
+          g.save(); g.globalAlpha = alpha * clamp01((f - CHECK_OK_F) / 5);
+          g.fillStyle = "#facc15"; g.font = "bold 38px sans-serif"; g.fillText("✓ Angkanya cocok", 64, 560);
+          g.restore();
+        }
         break;
       }
     }
-    this.phoneTex.needsUpdate = true;
+    g.restore();
   }
 
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
@@ -276,9 +391,9 @@ export class World {
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const t = f / FPS, s = SHOTS[id - 1], L = LIGHTS[s.light];
-    // phone screen: redraw only when the tutorial state changes
-    const ps = phoneStateAt(f);
-    if (ps !== this.phoneState) { this.phoneState = ps; this.drawPhone(ps); }
+    // phone screen: redrawn EVERY frame — the screen is alive (typing, pulses,
+    // ripples, progressive reveals), WA-style; cheap at 512x1024
+    this.drawPhone(f);
     // ---- camera ----
     const c = camAt(id, f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look); cam.rotateZ(c.roll);

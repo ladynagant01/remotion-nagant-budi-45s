@@ -126,15 +126,12 @@ const S2a = (f: number) => dolly([0.55, 1.45, -3.3], [0, 1.05, 0], pushK(f, line
 // already favours -x so she is fully in frame while she walks in, then holds
 const S3a = (f: number) => dolly([-0.15, 1.55, -4.8], [-0.45, 1.15, 0.1], pushK(f, lineStart(3), 0.0015), { fov: 44 });
 const S3b = (f: number) => dolly([-0.35, 1.55, -4.6], [-0.5, 1.15, 0.1], pushK(f, lineStart(3) + 30, 0.002), { fov: 43 });
-// S3c: pull back to a wide once Nagan's wave ends — the two-shot frame cannot fit
-// the phone table (x 1.75), so shot 3 ends on a wide holding BOTH characters AND
-// the table. Frame math must use BODY edges, not centers: Nagan's card is 1.3 m
-// wide (body edge x -1.6) and the table's right edge is x 2.15 — a 3.75 m span,
-// so fov 58 at z -5.6. (fov 52, look x 0.45 still sliced Nagan at the right edge
-// — s3d-370 QA round 1; fov 46 pan to look x 0.9 was worse: Nagan out entirely.)
-// Glide starts 24 f after the entrance ends (was +48: under the 38 s VO, shot 3
-// ends at lineStart(4) and the +48 glide was cut off mid-flight by the shot change).
-const S3c = (f: number) => dolly([0.1, 1.7, -5.6], [0.1, 1.1, 0.6], pushK(f, NAGAN_ENTER_END + 24, 0.0015), { fov: 58 });
+// S3c: pull back once Nagan's wave ends — but frame the TWO CHARACTERS ONLY
+// (fov 48, z -5.0, look x -0.45: Nagan's body edge x -1.6 to Budi's right edge
+// x +0.65 = 2.25 m span, fits). The old fov 58 / z -5.6 tried to also fit the
+// phone table (3.75 m span) and left both characters small with a huge empty
+// wall above and floor below (s3d-370). The table now appears only via inserts.
+const S3c = (f: number) => dolly([-0.35, 1.6, -5.0], [-0.45, 1.1, 0.2], pushK(f, NAGAN_ENTER_END + 24, 0.0015), { fov: 48 });
 // shot 4: two-shot favouring Nagan, then glide to the phone insert for the Lens step.
 // Insert/pull-back glides anchor to the WORD they serve (not line starts), so a
 // re-timed VO keeps them: Lens glide lands 59 f before "Lens", Beres pull-back
@@ -142,17 +139,19 @@ const S3c = (f: number) => dolly([0.1, 1.7, -5.6], [0.1, 1.1, 0.6], pushK(f, NAG
 // "salah". (Line-start offsets broke under the 38 s VO: the S5b key fell outside
 // shot 5 and the S4b glide started after the Lens word.)
 const S4a = (f: number) => dolly([-0.5, 1.5, -4.7], [-0.55, 1.15, 0.1], pushK(f, lineStart(4), 0.0015), { fov: 43 });
-const S4b = (f: number) => dolly([1.75, 1.25, 0.65], [1.75, 0.62, 1.35], pushK(f, wordFrame(4, "Lens") - 59, 0.002), { fov: 38 });
+const S4b = (f: number) => dolly([1.75, 1.0, 1.0], [1.75, 0.62, 1.35], pushK(f, wordFrame(4, "Lens") - 59, 0.002), { fov: 38 });
 // shot 5: phone insert (blok -> Salin -> tempel), then pull back to two-shot on "Beres!"
-const S5a = (f: number) => dolly([1.75, 1.2, 0.7], [1.75, 0.62, 1.35], pushK(f, lineStart(5), 0.0012), { fov: 38 });
+// Insert cameras sit close (y 1.0, z 1.0, ~0.52 m from the screen): the phone fills
+// ~65% of the frame height like the WA inserts (was ~40% from y 1.25 / z 0.65).
+const S5a = (f: number) => dolly([1.75, 1.0, 1.0], [1.75, 0.62, 1.35], pushK(f, lineStart(5), 0.0012), { fov: 38 });
 const S5b = (f: number) => dolly([-0.45, 1.5, -4.7], [-0.5, 1.15, 0.1], pushK(f, wordFrame(5, "Beres") - 11, 0.0015), { fov: 43 });
 // shot 6: Budi CU shock — "Lah, segampang itu?!"
 const S6a = (f: number) => dolly([0.3, 1.6, -2.5], [0, 1.5, 0], pushK(f, lineStart(6), 0.002, 0.005, 28), { fov: 38, roll: -0.02 });
 // shot 7: two-shot, then glide to the phone for the Live Text insert
 const S7a = (f: number) => dolly([-0.45, 1.5, -4.7], [-0.5, 1.15, 0.1], pushK(f, lineStart(7), 0.0015), { fov: 43 });
-const S7b = (f: number) => dolly([1.75, 1.22, 0.68], [1.75, 0.62, 1.35], pushK(f, wordFrame(7, "Live") - 43, 0.002), { fov: 38 });
+const S7b = (f: number) => dolly([1.75, 1.0, 1.0], [1.75, 0.62, 1.35], pushK(f, wordFrame(7, "Live") - 43, 0.002), { fov: 38 });
 // shot 8: phone check insert, then pull back to two-shot on "kadang salah baca"
-const S8a = (f: number) => dolly([1.75, 1.2, 0.7], [1.75, 0.62, 1.35], pushK(f, lineStart(8), 0.0015), { fov: 38 });
+const S8a = (f: number) => dolly([1.75, 1.0, 1.0], [1.75, 0.62, 1.35], pushK(f, lineStart(8), 0.0015), { fov: 38 });
 const S8b = (f: number) => dolly([-0.4, 1.52, -4.65], [-0.45, 1.15, 0.1], pushK(f, wordFrame(8, "salah") - 12, 0.0015), { fov: 43 });
 // shot 9: two-shot, Budi tries it himself — "langsung kesalin semua!"
 const S9a = (f: number) => dolly([-0.35, 1.55, -4.7], [-0.45, 1.15, 0.1], pushK(f, lineStart(9), 0.0015), { fov: 43 });

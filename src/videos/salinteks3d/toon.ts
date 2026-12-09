@@ -490,7 +490,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | "handsFace" | ["hammer", number];
+export type Prop = null | "icecream" | "shako" | "handsFace" | "phone" | ["hammer", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -582,6 +582,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const S = sh(side);
       arms.push({ pts: [S, [tcx + side * (1.05 * T.a + 6 * u), S[1] + 0.42 * HH], [tcx + side * 0.52 * T.a, chin + 0.42 * HH]], front: side > 0 });
     }
+  } else if (prop === "phone") {
+    // left hand on the cheek (panic), right hand holds the phone at chest level
+    const S0 = sh(-1);
+    arms.push({ pts: [S0, [tcx - (1.05 * T.a + 6 * u), S0[1] + 0.42 * HH], [tcx - 0.52 * T.a, chin + 0.42 * HH]], front: false });
+    const S1 = sh(1);
+    arms.push({ pts: [S1, [tcx + 1.05 * T.a + 4 * u, S1[1] + 0.45 * HH], [tcx + 0.5 * T.a, S1[1] + 0.4 * HH]], front: true });
   } else if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
   else {
@@ -654,6 +660,17 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "phone") {
+      // small phone gripped in the right hand: dark body, cream screen with note lines
+      const ang = rad(-16);
+      const Rh = (pts: P2[]) => rotPts(pts, ang, hx, hy);
+      p.poly(Rh([[hx - 13 * u, hy - 4 * u], [hx + 13 * u, hy - 4 * u], [hx + 13 * u, hy + 42 * u], [hx - 13 * u, hy + 42 * u]]), "#101014", 2 * u);
+      p.poly(Rh([[hx - 10 * u, hy - 1 * u], [hx + 10 * u, hy - 1 * u], [hx + 10 * u, hy + 39 * u], [hx - 10 * u, hy + 39 * u]]), "#fffbe6", 1 * u);
+      p.band(Rh([[hx - 7 * u, hy + 6 * u], [hx + 7 * u, hy + 6 * u]]), "#1f2937", 3.2 * u, 1 * u, "round");
+      p.band(Rh([[hx - 7 * u, hy + 14 * u], [hx + 7 * u, hy + 14 * u]]), "#64748b", 2.4 * u, 1 * u, "round");
+      p.band(Rh([[hx - 7 * u, hy + 21 * u], [hx + 7 * u, hy + 21 * u]]), "#facc15", 2.4 * u, 1 * u, "round");
+      p.band(Rh([[hx - 7 * u, hy + 28 * u], [hx + 7 * u, hy + 28 * u]]), "#64748b", 2.4 * u, 1 * u, "round");
       p.dot(hx, hy, 5.5 * u);
     } else if (Array.isArray(prop)) {
       const ang = rad(-70 + 105 * clamp(prop[1], 0, 1));
